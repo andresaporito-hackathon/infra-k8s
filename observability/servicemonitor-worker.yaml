@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: agrosolutions-worker
+  namespace: monitoring
+  labels:
+    release: mon
+spec:
+  namespaceSelector:
+    matchNames:
+      - default
+  selector:
+    matchLabels:
+      app: analysis-worker
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 15s
